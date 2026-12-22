@@ -3,6 +3,25 @@
 All notable changes to Tapcard (Android) are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com).
 
+## [1.8.2] — 2026-12-23 · versionCode 10
+
+### What's new
+- Crop a photo before it's read: drag the frame's corners to keep just the contact details, then Crop to zoom in or Use photo.
+- Rotate a photo taken with the phone sideways, Undo to go back, or Retake.
+- Works when scanning a business card and when photographing an email signature.
+
+Brings the Android app level with iOS 1.8.2.
+
+### Added
+- **Crop and rotate after the shot** (`PhotoCropDialog`): the live card
+  scanner's shutter and the signature camera (new contact, and "Update from a
+  photo or screenshot") now show the photo with a crop frame before it is read.
+  Drag a corner or edge to frame the contact details, drag inside to move the
+  frame; **Crop** zooms in, **Rotate** turns a quarter turn left, **Undo**
+  goes back to the photo as taken, **Retake** returns to the camera. **Use
+  photo** applies any pending frame. The photo is loaded upright (EXIF), at
+  most 4000 px. The side handles are excluded from the system Back gesture.
+
 ## [1.8.1] — 2026-12-08 · versionCode 9
 
 ### What's new

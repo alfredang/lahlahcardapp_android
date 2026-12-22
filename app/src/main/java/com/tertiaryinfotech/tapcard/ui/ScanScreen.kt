@@ -106,6 +106,8 @@ fun ScanScreen(vm: CardViewModel) {
     var cameraProvider by remember { mutableStateOf<ProcessCameraProvider?>(null) }
     var torchOn by remember { mutableStateOf(false) }
     var mode by remember { mutableStateOf(ScanMode.QR_CODE) }
+    // A shot waiting on the crop step; read once "Use photo" is tapped.
+    var shot by remember { mutableStateOf<Uri?>(null) }
 
     // Release the camera (preview, analysis, torch) when we leave the scan screen,
     // so it doesn't keep running in the background and draining the battery.
@@ -200,7 +202,7 @@ fun ScanScreen(vm: CardViewModel) {
                     torchOn = torchOn,
                     enabled = !vm.isScanning,
                     onGallery = { galleryLauncher.launch("image/*") },
-                    onShutter = { takePhoto(context, imageCapture, vm::onImageCaptured) },
+                    onShutter = { takePhoto(context, imageCapture) { shot = it } },
                     onTorch = { torchOn = !torchOn },
                 )
             }
@@ -257,6 +259,17 @@ fun ScanScreen(vm: CardViewModel) {
                 }
             }
         }
+    }
+
+    shot?.let { photo ->
+        PhotoCropDialog(
+            photo = photo,
+            onUse = { picked ->
+                shot = null
+                vm.onImageCaptured(picked)
+            },
+            onRetake = { shot = null },
+        )
     }
 }
 

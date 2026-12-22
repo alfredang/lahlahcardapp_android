@@ -55,6 +55,7 @@ business-card platform, built with Jetpack Compose and Material 3.
 - 🔁 **No duplicates** — scanning someone you already have updates that contact (or lead) and keeps the replaced details in its notes
 - 🏢 **Company & Notes** — Company name, Office no. and Website, notes, and Call / WhatsApp / Email buttons; WhatsApp defaults to the mobile (never a landline)
 - 📸 **Contacts from a signature or screenshot** — Contacts → the top bar's camera menu → **Photo of an email signature** (an email signature on a computer screen or paper), **Choose a screenshot** or **Paste a screenshot** (beside **Scan a business card**); the same two options sit in Cards' "Whose business card is this?" dialog, or share a screenshot of an email signature to Tapcard: the signature is read on-device (the message around it is dropped), labelled numbers (Main, DID, M, HP, Fax) land in the right fields, and a business-card banner drawn from the details becomes the contact's card photo. Capture the email's header too and the sender's address ("from: Name <addr>") goes on the contact; your own To/Cc addresses are never used, and a contact already saved is updated, not duplicated
+- ✂️ **Crop before it's read** — after a camera shot (business card or email signature), drag the frame's corners to keep just the contact details, **Crop** to zoom in, **Rotate** a photo taken with the phone sideways, **Undo**, or **Retake**; **Use photo** applies the frame
 - 🎙️ **Opportunities & appointments by voice** — the Planner's mic (or long-press the app icon → *Add opportunity* / *Set appointment*) opens a form already listening: say "Explore Copilot training with Natalie Oh by next Friday, high priority" or "Meet Natalie next Tuesday at 3pm for 45 minutes about Copilot training", and the contact, priority, tags, dates and duration are filled in. Opportunities have priorities, tags and a tag filter; both are linked to contacts and listed on each contact's form, synced with the web CRM. Swipe a row left to delete it; ✕ clears a wrong dictation so you can say it again
 - 📊 **Analytics** — views, taps, leads and contacts, all time and the last 30 days, matching the website
 - ℹ️ **About tab** — version, links and feedback sent by WhatsApp or email; Settings is the gear on every tab
@@ -127,9 +128,9 @@ tapcardapp/
 │       │   ├── model/         # DigitalCard, Contact, Task (opportunities), Appointment, ContactMerge/Notes/Tags, SessionPolicy
 │       │   ├── net/           # TapcardApi, AuthStore
 │       │   ├── ocr/           # CardScanner (ML Kit)
-│       │   ├── util/          # CardParser, SignatureReader, ContactBanner, VoiceCommandParser, CardStore, CardImageStore, SettingsStore, VCard
+│       │   ├── util/          # CardParser, CropMath, SignatureReader, ContactBanner, VoiceCommandParser, CardStore, CardImageStore, SettingsStore, VCard
 │       │   ├── vm/            # CardViewModel
-│       │   └── ui/            # Home, Contacts, Planner, Analytics, About, Settings (gear), Review, theme
+│       │   └── ui/            # Home, Contacts, Planner, Analytics, About, Settings (gear), Review, PhotoCrop, theme
 │       └── res/               # icons, themes, strings
 ├── scripts/
 │   ├── make_keystore.sh       # release signing helper

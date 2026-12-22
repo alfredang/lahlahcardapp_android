@@ -33,17 +33,22 @@ import java.io.File
  * [onTaken] gets the photo: a new contact by default, or the open contact
  * form's "Update from a photo or screenshot".
  *
+ * Before it's read, the photo goes through [PhotoCropDialog]: crop to the
+ * contact details, rotate, or retake.
+ *
  * Returns the action to run from a button.
  */
 @Composable
 fun rememberSignaturePhoto(vm: CardViewModel, onTaken: (Uri) -> Unit = vm::importScreenshot): () -> Unit {
     val context = LocalContext.current
     var pending by rememberSaveable { mutableStateOf<Uri?>(null) }
+    // The photo just taken, on the crop step until "Use photo" or Retake.
+    var taken by rememberSaveable { mutableStateOf<Uri?>(null) }
 
-    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { taken ->
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
         val uri = pending
         pending = null
-        if (taken && uri != null) onTaken(uri)
+        if (ok && uri != null) taken = uri
     }
 
     fun launchCamera() {
@@ -60,6 +65,20 @@ fun rememberSignaturePhoto(vm: CardViewModel, onTaken: (Uri) -> Unit = vm::impor
         else vm.activeAlert = AppAlert(
             "Camera access needed",
             "Allow camera access in Settings to photograph an email signature.",
+        )
+    }
+
+    taken?.let { photo ->
+        PhotoCropDialog(
+            photo = photo,
+            onUse = { picked ->
+                taken = null
+                onTaken(picked)
+            },
+            onRetake = {
+                taken = null
+                launchCamera()
+            },
         )
     }
 
