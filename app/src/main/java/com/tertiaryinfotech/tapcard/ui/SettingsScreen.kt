@@ -35,6 +35,11 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import com.tertiaryinfotech.tapcard.model.SessionDuration
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material3.OutlinedTextField
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material.icons.filled.Contacts
+import androidx.compose.material.icons.filled.PersonAdd
+import com.tertiaryinfotech.tapcard.util.PhoneContacts
 import androidx.compose.material3.Switch
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -115,6 +120,38 @@ fun SettingsScreen(vm: CardViewModel) {
     var showWhatsappQr by remember { mutableStateOf(false) }
     var showDuration by remember { mutableStateOf(false) }
     var biometricError by remember { mutableStateOf<String?>(null) }
+    var savePhoneContacts by remember { mutableStateOf(PhoneContacts.isEnabled(context)) }
+    var phoneContactsResult by remember { mutableStateOf<String?>(null) }
+    var addingAll by remember { mutableStateOf(false) }
+    var phoneContactsDenied by remember { mutableStateOf(false) }
+    fun addAllContacts(everyone: Boolean) {
+        addingAll = true
+        vm.syncPhoneContacts(everyone) { summary ->
+            addingAll = false
+            phoneContactsDenied = summary?.denied == true
+            phoneContactsResult = when {
+                summary == null -> if (everyone) "Couldn't load your contacts. Check your connection and try again." else null
+                summary.denied -> null
+                !everyone && summary.total == 0 -> null
+                summary.added + summary.updated == 0 ->
+                    if (summary.total == 1) "Your contact is already in your phone's contacts."
+                    else "All ${summary.total} contacts are already in your phone's contacts."
+                else -> "Added ${summary.added} and updated ${summary.updated} of your " +
+                    (if (summary.total == 1) "1 contact" else "${summary.total} contacts") + " in your phone's contacts."
+            }
+        }
+    }
+    var everyoneAfterGrant by remember { mutableStateOf(false) }
+    val contactsPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        if (PhoneContacts.hasPermission(context)) addAllContacts(everyoneAfterGrant)
+        else phoneContactsDenied = true
+    }
+    fun withContactsPermission(everyone: Boolean) {
+        if (PhoneContacts.hasPermission(context)) return addAllContacts(everyone)
+        everyoneAfterGrant = everyone
+        PhoneContacts.markAsked(context)
+        contactsPermission.launch(PhoneContacts.permissions)
+    }
     val myCard = vm.cards.firstOrNull()
     // Pick up anything changed on the web since launch.
     LaunchedEffect(Unit) { vm.refreshSettings() }
@@ -321,6 +358,62 @@ fun SettingsScreen(vm: CardViewModel) {
                 item {
                     Text(
                         securityFooter(vm.sessionDuration, vm.biometricEnabled),
+                        fontSize = 12.sp,
+                        lineHeight = 16.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 4.dp),
+                    )
+                }
+            }
+
+            if (vm.isAuthenticated) {
+                item { SectionLabel("Contacts") }
+                item {
+                    SettingsGroup {
+                        Row(
+                            Modifier.fillMaxWidth().padding(14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            SettingIcon(Icons.Filled.PersonAdd, ColorSync)
+                            Spacer(Modifier.width(14.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    "Save to phone contacts",
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 15.sp,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
+                                Text(
+                                    "People you save are added to your phone's contacts, so WhatsApp and the Phone app show their names.",
+                                    fontSize = 12.sp,
+                                    lineHeight = 16.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            Switch(
+                                checked = savePhoneContacts,
+                                onCheckedChange = { on ->
+                                    savePhoneContacts = on
+                                    PhoneContacts.setEnabled(context, on)
+                                    if (on) withContactsPermission(everyone = false)
+                                },
+                            )
+                        }
+                        RowDivider()
+                        SettingRow(
+                            title = "Add all contacts now",
+                            subtitle = if (addingAll) "Adding…" else null,
+                            icon = Icons.Filled.Contacts,
+                            tint = ColorSync,
+                            showChevron = false,
+                        ) { if (!addingAll) withContactsPermission(everyone = true) }
+                    }
+                }
+                item {
+                    Text(
+                        phoneContactsResult ?: if (phoneContactsDenied)
+                            "Tapcard isn't allowed to use your contacts. Allow it in Settings → Apps → Tapcard → Permissions → Contacts."
+                        else "Someone already in your contacts only gets the missing details.",
                         fontSize = 12.sp,
                         lineHeight = 16.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

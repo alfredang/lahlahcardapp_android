@@ -124,6 +124,7 @@ internal fun Context.openLink(url: String, failure: String = "No app available t
 @Composable
 fun ContactActionBar(links: ContactLinks, modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val openWhatsApp = rememberWhatsAppOpener()
     var chooseCall by remember { mutableStateOf(false) }
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Box(Modifier.weight(1f)) {
@@ -145,7 +146,8 @@ fun ContactActionBar(links: ContactLinks, modifier: Modifier = Modifier) {
             }
         }
         ActionTile("WhatsApp", Icons.AutoMirrored.Filled.Chat, WhatsAppGreen, links.whatsapp != null, Modifier.weight(1f)) {
-            links.whatsapp?.let { context.openLink(it, "No app available to open WhatsApp") }
+            // Into the phone's contacts first, so WhatsApp shows their name.
+            openWhatsApp(links)
         }
         ActionTile("Email", Icons.Filled.Email, BrandBlue, links.email != null, Modifier.weight(1f)) {
             links.email?.let { context.openLink(it, "No email app available") }
@@ -196,6 +198,7 @@ private fun ActionTile(
 @Composable
 fun ContactActionsMenu(links: ContactLinks, expanded: Boolean, onDismiss: () -> Unit) {
     val context = LocalContext.current
+    val openWhatsApp = rememberWhatsAppOpener()
     DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
         links.callTargets.forEach { (label, number) ->
             DropdownMenuItem(
@@ -213,7 +216,7 @@ fun ContactActionsMenu(links: ContactLinks, expanded: Boolean, onDismiss: () -> 
                 leadingIcon = { Icon(Icons.AutoMirrored.Filled.Chat, contentDescription = null) },
                 onClick = {
                     onDismiss()
-                    context.openLink(url, "No app available to open WhatsApp")
+                    openWhatsApp(links)
                 },
             )
         }

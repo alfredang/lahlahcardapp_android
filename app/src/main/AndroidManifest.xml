@@ -14,6 +14,9 @@
 
     <!-- ===== Internet (publish cards to the Tapcard web backend) ===== -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Saved contacts go into the phone's contacts, so WhatsApp and the Phone app show their names. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
 
     <!-- ===== NFC (tap-to-share the card via Host Card Emulation) ===== -->
     <uses-permission android:name="android.permission.NFC" />

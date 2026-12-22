@@ -67,6 +67,8 @@ fun RootScreen(vm: CardViewModel) {
     }
 
     val showBar = vm.screen in TabRoots
+    // Account contacts into the phone's contacts (Settings → Save to phone contacts).
+    PhoneContactsLaunchSync(vm)
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,

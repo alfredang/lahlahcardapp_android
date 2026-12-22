@@ -3,6 +3,16 @@
 All notable changes to Tapcard (Android) are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com).
 
+## [1.8.3] — 2026-12-23 · versionCode 11
+
+### What's new
+- People you save in Tapcard are added to your phone's contacts, so WhatsApp and the Phone app show their names.
+- Tapping WhatsApp on a contact adds them first. Your existing Tapcard contacts are added too; anyone already there only gets the missing details.
+- Turn it off, or add everyone again, in Settings > Contacts.
+
+### Added
+- `util/PhoneContacts` (ContactsContract, READ/WRITE_CONTACTS): on save (`upsertContact`), on WhatsApp taps (`rememberWhatsAppOpener`), at sign-in (`PhoneContactsLaunchSync`) and after the contacts list loads. Matches by the stored Tapcard id → raw contact, then PhoneLookup, then email.
+
 ## [1.8.2] — 2026-12-23 · versionCode 10
 
 ### What's new

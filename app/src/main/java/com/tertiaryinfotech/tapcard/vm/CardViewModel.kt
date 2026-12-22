@@ -34,6 +34,7 @@ import com.tertiaryinfotech.tapcard.net.SESSION_EXPIRED_MESSAGE
 import com.tertiaryinfotech.tapcard.net.SessionExpiredException
 import com.tertiaryinfotech.tapcard.net.TapcardApi
 import com.tertiaryinfotech.tapcard.ocr.CardScanner
+import com.tertiaryinfotech.tapcard.util.PhoneContacts
 import com.tertiaryinfotech.tapcard.util.Appearance
 import com.tertiaryinfotech.tapcard.util.AppearanceStore
 import com.tertiaryinfotech.tapcard.util.CardImageStore
@@ -633,6 +634,20 @@ class CardViewModel(app: Application) : AndroidViewModel(app) {
         WidgetStore.savePrimary(getApplication(), list.firstOrNull())
     }
 
+    /**
+     * Every account contact into the phone's contacts (those not copied before),
+     * at launch, so it happens without opening Contacts. [everyone] re-checks
+     * people copied before (Settings → Add all contacts now). Null when the
+     * contacts couldn't be loaded.
+     */
+    fun syncPhoneContacts(everyone: Boolean = false, done: (PhoneContacts.Summary?) -> Unit = {}) {
+        val t = token ?: return done(null)
+        viewModelScope.launch {
+            val fetched = TapcardApi.fetchContacts(t).getOrNull()
+            done(fetched?.let { PhoneContacts.saveAll(getApplication(), it, settings.countryCode, everyone) })
+        }
+    }
+
     /** Reloads the leads inbox + saved contacts from the backend. */
     fun refreshPeople() {
         val t = token ?: return
@@ -643,6 +658,8 @@ class CardViewModel(app: Application) : AndroidViewModel(app) {
                 contacts = it
                 learnTags(it)
                 syncCardImages(it)
+                // Anyone not yet in the phone's contacts (made on the web, iPhone…).
+                launch { PhoneContacts.saveAll(getApplication(), it, settings.countryCode) }
             }
             isPeopleLoading = false
         }
@@ -1048,6 +1065,8 @@ class CardViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun upsertContact(saved: Contact) {
+        // Into the phone's contacts too (Settings → Save to phone contacts).
+        viewModelScope.launch { PhoneContacts.save(getApplication(), saved, settings.countryCode) }
         contacts = if (contacts.any { it.id == saved.id }) {
             contacts.map { if (it.id == saved.id) saved else it }
         } else {
