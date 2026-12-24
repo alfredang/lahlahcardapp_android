@@ -1,7 +1,18 @@
 # Changelog
 
-All notable changes to Tapcard (Android) are documented here.
+All notable changes to LahLah Card (Android, called Tapcard before 1.9.0) are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com).
+
+## [1.9.0] — 2026-12-24 · versionCode 12
+
+### What's new
+- Tapcard is now LahLah Card, with a new name and a new icon.
+- Your cards, contacts, links and sign-in stay the same. QR codes you have already shared or printed keep working.
+
+### Changed
+- App name, icon and all in-app text. Package name, domain, URL scheme and storage names are unchanged.
+- Icon PNGs come from the iOS repo's `scripts/icon/make_icon.swift`; themed (monochrome) icon added.
+- Play listing text is now `store/listing.json`; it no longer says the app has no account or cloud storage.
 
 ## [1.8.3] — 2026-12-23 · versionCode 11
 

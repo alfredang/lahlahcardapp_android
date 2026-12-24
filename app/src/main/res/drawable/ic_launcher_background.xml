@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Brand gradient: violet → coral, matching the website and iOS icon. -->
+<!-- LahLah family paper background. The foreground PNGs come from the iOS repo's scripts/icon/make_icon.swift. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <gradient
         android:angle="315"
-        android:startColor="#6A47F5"
-        android:endColor="#F86E59"
+        android:startColor="#FBF9F4"
+        android:endColor="#ECE9E0"
         android:type="linear" />
 </shape>

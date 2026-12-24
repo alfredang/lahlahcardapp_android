@@ -74,7 +74,7 @@ object CardScanner {
     /**
      * Maps already-detected barcodes to a card — shared by still-image capture and
      * the live camera analyzer. Prefers structured contact info (vCard/MECARD QR),
-     * else accepts a profile / web link (LinkedIn, a Tapcard card URL, …).
+     * else accepts a profile / web link (LinkedIn, a LahLah Card card URL, …).
      * Returns null when there's no usable code.
      */
     fun cardFromBarcodes(barcodes: List<Barcode>): DigitalCard? {

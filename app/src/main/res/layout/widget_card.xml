@@ -21,7 +21,7 @@
         android:id="@+id/widget_empty"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Open Tapcard"
+        android:text="Open LahLah Card"
         android:textColor="#7C5CFF"
         android:textSize="13sp"
         android:textStyle="bold"
@@ -34,7 +34,7 @@
         android:layout_marginTop="6dp"
         android:maxLines="1"
         android:ellipsize="end"
-        android:text="Tapcard"
+        android:text="LahLah Card"
         android:textColor="#14141F"
         android:textSize="13sp"
         android:textStyle="bold" />

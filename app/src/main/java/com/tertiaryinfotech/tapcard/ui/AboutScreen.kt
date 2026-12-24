@@ -65,7 +65,7 @@ private const val SUPPORT_EMAIL = "enquiry@tertiaryinfotech.com"
 private val appVersion: String get() = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"
 
 /**
- * The About tab: what Tapcard is, its version, links, and a feedback form that
+ * The About tab: what LahLah Card is, its version, links, and a feedback form that
  * opens in WhatsApp (the Tertiary Infotech support line) or email. Settings is
  * the gear at the top.
  */
@@ -101,14 +101,14 @@ fun AboutScreen(vm: CardViewModel) {
             ) {
                 AppIcon()
                 Spacer(Modifier.height(10.dp))
-                Text("Tapcard", fontWeight = FontWeight.Bold, fontSize = 22.sp, color = MaterialTheme.colorScheme.onSurface)
+                Text("LahLah Card", fontWeight = FontWeight.Bold, fontSize = 22.sp, color = MaterialTheme.colorScheme.onSurface)
                 Text("Version $appVersion", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
 
             SectionLabel("About")
             AboutGroup {
                 Text(
-                    "Tapcard turns any paper business card into a live digital card. Scan a card and it's read " +
+                    "LahLah Card turns any paper business card into a live digital card. Scan a card and it's read " +
                         "entirely on-device; review the details, pick one of 20 illustrated designs, and publish a " +
                         "shareable page with its own link and QR code. Edit everything right on the card, capture " +
                         "leads from people who view it, keep contacts, categories and follow-ups organised in the " +
@@ -153,8 +153,8 @@ fun AboutScreen(vm: CardViewModel) {
                 sentVia = "WhatsApp"
             }
             SendButton("Send via Email", Icons.Filled.Email, BrandBlue, canSend) {
-                val subject = title.trim().let { if (it.isEmpty()) "Tapcard feedback" else "Tapcard feedback: $it" }
-                val body = "${message.trim()}\n\n— Tapcard Android $appVersion"
+                val subject = title.trim().let { if (it.isEmpty()) "LahLah Card feedback" else "LahLah Card feedback: $it" }
+                val body = "${message.trim()}\n\n— LahLah Card Android $appVersion"
                 open(
                     "mailto:$SUPPORT_EMAIL?subject=" + Uri.encode(subject) + "&body=" + Uri.encode(body),
                     "No email app available",
@@ -173,35 +173,16 @@ fun AboutScreen(vm: CardViewModel) {
     }
 }
 
-/** "Tapcard feedback: <title>" plus the message and the app version. */
+/** "LahLah Card feedback: <title>" plus the message and the app version. */
 private fun feedbackBody(title: String, message: String): String {
     val t = title.trim()
-    val heading = if (t.isEmpty()) "Tapcard feedback" else "Tapcard feedback: $t"
-    return "$heading\n\n${message.trim()}\n\n— Tapcard Android $appVersion"
+    val heading = if (t.isEmpty()) "LahLah Card feedback" else "LahLah Card feedback: $t"
+    return "$heading\n\n${message.trim()}\n\n— LahLah Card Android $appVersion"
 }
 
 @Composable
 private fun AppIcon() {
-    val context = LocalContext.current
-    val bitmap = remember {
-        runCatching {
-            context.packageManager.getApplicationIcon(context.packageName).toBitmap(192, 192).asImageBitmap()
-        }.getOrNull()
-    }
-    Box(
-        Modifier
-            .size(84.dp)
-            .shadow(10.dp, RoundedCornerShape(19.dp))
-            .clip(RoundedCornerShape(19.dp))
-            .background(BrandBlue),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (bitmap != null) {
-            Image(bitmap, contentDescription = "Tapcard", modifier = Modifier.fillMaxSize())
-        } else {
-            Icon(Icons.Filled.CreditCard, contentDescription = null, tint = Color.White, modifier = Modifier.size(40.dp))
-        }
-    }
+    BrandIcon(84.dp, Modifier.shadow(10.dp, RoundedCornerShape(19.dp)), "LahLah Card")
 }
 
 @Composable

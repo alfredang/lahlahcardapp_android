@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Publish a Tapcard Android release through the Google Play Developer API.
+"""Publish a LahLah Card Android release through the Google Play Developer API.
 
 One edit: store listing text (store/listing.json, when present), icon + feature
-graphic + phone screenshots (play-assets/), the signed AAB, and a track release
+graphic + phone screenshots (store/assets/), the signed AAB, and a track release
 with notes from the top CHANGELOG.md entry; then commit and read the track back.
 Without store/listing.json the listing text is left as it is on Play and the
 listing language is Play's default language.
@@ -133,10 +133,10 @@ def main():
                 svc.edits().listings().delete(packageName=pkg, editId=eid, language=other["language"]).execute()
                 print(f"removed old {other['language']} listing")
     if not a.skip_listing:
-        assets = os.path.join(ROOT, "play-assets")
+        assets = os.path.join(ROOT, "store/assets")
         for image_type, files in (
                 ("icon", ["icon-512.png"]),
-                ("featureGraphic", ["feature-graphic.png"]),
+                ("featureGraphic", ["feature-1024x500.png"]),
                 ("phoneScreenshots", sorted(os.listdir(os.path.join(assets, "screenshots"))))):
             svc.edits().images().deleteall(packageName=pkg, editId=eid, language=lang, imageType=image_type).execute()
             for f in files:

@@ -38,7 +38,7 @@ class CardWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.widget_empty, View.GONE)
             } else {
                 views.setViewVisibility(R.id.widget_qr, View.GONE)
-                views.setTextViewText(R.id.widget_name, "Tapcard")
+                views.setTextViewText(R.id.widget_name, "LahLah Card")
                 views.setViewVisibility(R.id.widget_empty, View.VISIBLE)
             }
 

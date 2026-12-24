@@ -46,7 +46,7 @@ object VCard {
     }
 
     /**
-     * Generates a square QR [Bitmap] encoding the card's vCard, with the Tapcard
+     * Generates a square QR [Bitmap] encoding the card's vCard, with the LahLah Card
      * brand mark in the centre. Uses high error correction so the mark doesn't
      * break scannability.
      */
@@ -123,32 +123,42 @@ object VCard {
     private fun blankBitmap(size: Int): Bitmap =
         Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
 
-    /** Draws a small rounded Tapcard "card" badge in the centre of the QR. */
+    /** Draws the LahLah Card icon (ember ring, business card) in the centre of the QR. */
     private fun drawBrandMark(bmp: Bitmap, size: Int) {
         val canvas = Canvas(bmp)
         val c = size / 2f
         val badge = size * 0.22f
+        val ink = Color.parseColor("#1C1B19")
+        val ember = Color.parseColor("#E8743B")
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
         // White rounded backing so QR modules don't clash with the mark.
         paint.color = Color.WHITE
-        val bg = badge
-        canvas.drawRoundRect(RectF(c - bg / 2, c - bg / 2, c + bg / 2, c + bg / 2), bg * 0.28f, bg * 0.28f, paint)
-
-        // Blue rounded "card".
-        paint.color = Color.parseColor("#2563EB")
-        val card = badge * 0.72f
-        val cardRect = RectF(c - card / 2, c - card / 2, c + card / 2, c + card / 2)
-        canvas.drawRoundRect(cardRect, card * 0.24f, card * 0.24f, paint)
-
-        // White stripe on the card (mimics the app's credit-card glyph).
-        paint.color = Color.WHITE
-        val stripeH = card * 0.14f
-        val stripeTop = c - card * 0.12f
         canvas.drawRoundRect(
-            RectF(c - card * 0.30f, stripeTop, c + card * 0.30f, stripeTop + stripeH),
-            stripeH / 2, stripeH / 2, paint,
+            RectF(c - badge / 2, c - badge / 2, c + badge / 2, c + badge / 2),
+            badge * 0.28f, badge * 0.28f, paint,
         )
+
+        // The icon's 1024 grid, scaled so its ring fits the backing.
+        canvas.save()
+        canvas.translate(c, c)
+        canvas.scale(badge * 0.92f / 780f, badge * 0.92f / 780f)
+        paint.style = Paint.Style.STROKE
+        paint.color = ember
+        paint.strokeWidth = 52f
+        canvas.drawCircle(0f, 0f, 364f, paint)
+        paint.color = ink
+        paint.strokeWidth = 34f
+        canvas.drawRoundRect(RectF(-246f, -160f, 246f, 160f), 56f, 56f, paint)
+        paint.style = Paint.Style.FILL
+        paint.color = ember
+        canvas.drawCircle(-119f, -54f, 43f, paint)
+        canvas.drawArc(RectF(-189f, 6f, -49f, 146f), 180f, 180f, true, paint)
+        paint.color = ink
+        canvas.drawRoundRect(RectF(-6f, -86f, 184f, -50f), 14f, 14f, paint)
+        canvas.drawRoundRect(RectF(-6f, -16f, 130f, 16f), 14f, 14f, paint)
+        canvas.drawRoundRect(RectF(-6f, 48f, 162f, 80f), 14f, 14f, paint)
+        canvas.restore()
     }
 
     /** Writes the QR PNG to cache/share and opens the share sheet with it. */
@@ -167,7 +177,7 @@ object VCard {
             type = "image/png"
             putExtra(Intent.EXTRA_STREAM, uri)
             putExtra(Intent.EXTRA_SUBJECT, "${card.displayName} — digital business card")
-            putExtra(Intent.EXTRA_TEXT, "$caption Powered by Tapcard.")
+            putExtra(Intent.EXTRA_TEXT, "$caption Powered by LahLah Card.")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         context.launchSafely(

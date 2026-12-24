@@ -112,7 +112,7 @@ class SpeechInput(private val context: Context) {
         phase = Phase.IDLE
     }
 
-    fun denied() = fail("Allow the microphone for Tapcard to speak instead of typing.")
+    fun denied() = fail("Allow the microphone for LahLah Card to speak instead of typing.")
 
     private fun fail(text: String) {
         message = text

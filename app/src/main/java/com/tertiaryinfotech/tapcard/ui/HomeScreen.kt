@@ -108,23 +108,10 @@ fun HomeScreen(vm: CardViewModel) {
                 TopAppBar(
                     title = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                Modifier
-                                    .size(32.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(Brush.linearGradient(listOf(BrandBlue, BrandBlueDeep))),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Icon(
-                                    Icons.Filled.CreditCard,
-                                    contentDescription = null,
-                                    tint = Color.White,
-                                    modifier = Modifier.size(19.dp),
-                                )
-                            }
+                            BrandIcon(32.dp)
                             Spacer(Modifier.size(10.dp))
                             Text(
-                                "Tapcard",
+                                "LahLah Card",
                                 fontFamily = DisplayFontFamily,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 22.sp,

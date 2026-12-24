@@ -12,7 +12,7 @@
     <!-- ===== Biometrics (optional fingerprint / face app lock, Settings → Security) ===== -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
 
-    <!-- ===== Internet (publish cards to the Tapcard web backend) ===== -->
+    <!-- ===== Internet (publish cards to the LahLah Card web backend) ===== -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Saved contacts go into the phone's contacts, so WhatsApp and the Phone app show their names. -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />

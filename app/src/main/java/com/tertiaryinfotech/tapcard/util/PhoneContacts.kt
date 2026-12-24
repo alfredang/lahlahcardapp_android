@@ -19,14 +19,14 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
- * Copies Tapcard contacts into the phone's contacts, so the person shows up by
+ * Copies LahLah Card contacts into the phone's contacts, so the person shows up by
  * name in the Phone app, Messages and WhatsApp (WhatsApp has no way to add a
  * contact: it names chats from the phone's address book). Android twin of iOS
  * `PhoneContacts`.
  *
  * Runs when a contact is saved, when you tap WhatsApp on one, and at launch for
  * every account contact not copied before, unless Settings → Contacts → "Save
- * to phone contacts" is off. Someone already in the phone (same Tapcard
+ * to phone contacts" is off. Someone already in the phone (same LahLah Card
  * contact, number or email) only gets the details it lacks.
  */
 object PhoneContacts {
@@ -151,7 +151,7 @@ object PhoneContacts {
     }
 
     /**
-     * Every Tapcard contact into the phone. A contact copied before is skipped
+     * Every LahLah Card contact into the phone. A contact copied before is skipped
      * (deleting it from the phone sticks) unless [everyone] is set (Settings →
      * "Add all contacts now").
      */

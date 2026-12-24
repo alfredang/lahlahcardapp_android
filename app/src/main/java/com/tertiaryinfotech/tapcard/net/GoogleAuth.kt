@@ -41,7 +41,7 @@ suspend fun requestGoogleIdToken(context: Context, serverClientId: String): Goog
     val option = GetGoogleIdOption.Builder()
         .setServerClientId(serverClientId)
         // false → offer every Google account on the device, so first-time users
-        // (no Tapcard account yet) can sign up, not just returning ones.
+        // (no LahLah Card account yet) can sign up, not just returning ones.
         .setFilterByAuthorizedAccounts(false)
         .setAutoSelectEnabled(false)
         .build()

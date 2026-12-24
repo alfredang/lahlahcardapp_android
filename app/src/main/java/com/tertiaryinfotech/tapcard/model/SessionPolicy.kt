@@ -1,7 +1,7 @@
 package com.tertiaryinfotech.tapcard.model
 
 /**
- * How long Tapcard stays signed in on this device before asking again
+ * How long LahLah Card stays signed in on this device before asking again
  * (Settings → Security → Stay signed in). A device setting, not synced.
  *
  * When it runs out the app asks again: with fingerprint / face unlock when

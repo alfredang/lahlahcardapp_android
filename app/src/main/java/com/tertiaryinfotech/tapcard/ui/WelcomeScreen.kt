@@ -126,22 +126,16 @@ fun WelcomeScreen(vm: CardViewModel) {
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.appear(eWord),
             ) {
-                Box(
-                    Modifier
-                        .size(34.dp)
-                        .graphicsLayer {
-                            val s = 1f + glow * 0.06f
-                            scaleX = s; scaleY = s
-                        }
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(Brush.linearGradient(listOf(BrandBlue, BrandBlueDeep))),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(Icons.Filled.Contactless, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
-                }
+                BrandIcon(
+                    34.dp,
+                    Modifier.graphicsLayer {
+                        val s = 1f + glow * 0.06f
+                        scaleX = s; scaleY = s
+                    },
+                )
                 Spacer(Modifier.width(9.dp))
                 Text(
-                    "Tapcard",
+                    "LahLah Card",
                     fontFamily = DisplayFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 24.sp,

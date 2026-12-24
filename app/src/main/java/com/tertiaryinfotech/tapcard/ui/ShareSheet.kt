@@ -92,7 +92,7 @@ fun ShareSheet(
     val shareText = when {
         mode == QrMode.LINKEDIN -> "Let's connect on LinkedIn: $link"
         addsContact -> "Add me on WhatsApp: $link"
-        else -> "$link\n\nMy digital business card, powered by Tapcard."
+        else -> "$link\n\nMy digital business card, powered by LahLah Card."
     }
 
     var reveal by remember { mutableStateOf(false) }

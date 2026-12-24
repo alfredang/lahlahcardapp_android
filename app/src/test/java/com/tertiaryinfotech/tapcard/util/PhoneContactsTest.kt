@@ -6,7 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** What a Tapcard contact becomes in the phone's contacts, and what an existing entry gets added. */
+/** What a LahLah Card contact becomes in the phone's contacts, and what an existing entry gets added. */
 class PhoneContactsTest {
     private val anna = Contact(
         id = "c1",

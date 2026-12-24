@@ -1,8 +1,8 @@
-# Privacy Policy — Tapcard
+# Privacy Policy — LahLah Card
 
 _Last updated: 16 June 2026_
 
-Tapcard ("the app") is developed by Tertiary Infotech Academy Pte. Ltd. ("we", "us"). This policy
+LahLah Card ("the app") is developed by Tertiary Infotech Academy Pte. Ltd. ("we", "us"). This policy
 explains what the app accesses and how your data is handled. **In short: your data stays on your
 device. We do not collect, transmit, sell, or share it.**
 

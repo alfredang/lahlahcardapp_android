@@ -241,7 +241,7 @@ private fun LoginForm(vm: CardViewModel) {
     }
 
     Spacer(Modifier.height(16.dp))
-    SwitchRow("New to Tapcard? ", "Sign up", vm::beginSignUp)
+    SwitchRow("New to LahLah Card? ", "Sign up", vm::beginSignUp)
 }
 
 @Composable

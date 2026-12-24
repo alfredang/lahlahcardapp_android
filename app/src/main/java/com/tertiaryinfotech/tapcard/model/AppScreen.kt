@@ -11,5 +11,5 @@ enum class AppScreen {
     PLANNER,    // Tasks + appointments (the CRM planner)
     ANALYTICS,  // Card performance (views, taps, leads)
     SETTINGS,   // Account, card design, security (the gear at the top of every tab)
-    ABOUT,      // What Tapcard is, version, links, feedback
+    ABOUT,      // What LahLah Card is, version, links, feedback
 }

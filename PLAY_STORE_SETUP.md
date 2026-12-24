@@ -1,14 +1,14 @@
-# Google Play Store — Setup & Submission Guide (Tapcard)
+# Google Play Store — Setup & Submission Guide (LahLah Card)
 
-This is the end-to-end guide to ship **Tapcard** to Google Play. Steps that **only you** can do
+This is the end-to-end guide to ship **LahLah Card** to Google Play. Steps that **only you** can do
 (they need your Google login) are marked **[YOU]**; everything else is already done in this repo or
 scripted.
 
 - **Package name:** `com.tertiaryinfotech.tapcardapp` (corporate Play account; the original `com.tertiaryinfotech.tapcard` is retired)
-- **App name:** Tapcard — Digital Business Card
+- **App name:** LahLah Card: Business Cards
 - **Developer:** Tertiary Infotech Academy Pte. Ltd.
 
-> Unlike some of our other apps, Tapcard needs **no API keys** and **no background services** — the
+> Unlike some of our other apps, LahLah Card needs **no API keys** and **no background services** — the
 > only runtime permission is the camera, and all text recognition runs on-device.
 
 ---
@@ -19,7 +19,7 @@ Google Play apps must be signed. Run the helper (it generates a keystore and `ke
 both gitignored):
 
 ```bash
-cd mobile/Android/tapcardapp
+cd mobile/Android/lahlahcardapp
 ./scripts/make_keystore.sh
 ```
 
@@ -51,7 +51,7 @@ keytool -list -v -keystore keystore/tapcard-release.jks -alias tapcard | grep -E
 
 1. Go to <https://play.google.com/console> (you need a **Play Developer account**, US$25 one-time).
 2. **Create app:**
-   - App name: **Tapcard — Digital Business Card**
+   - App name: **LahLah Card: Business Cards**
    - Default language: English (US)
    - App or game: **App**
    - Free or paid: **Free**
@@ -79,7 +79,7 @@ keytool -list -v -keystore keystore/tapcard-release.jks -alias tapcard | grep -E
 ## 4. Store listing  **[YOU] paste the prepared copy**
 
 **Main store listing** (copy from [`store/listing.md`](store/listing.md)):
-- App name: Tapcard — Digital Business Card
+- App name: LahLah Card: Business Cards
 - Short description (≤80 chars)
 - Full description (≤4000 chars)
 - App icon: 512×512 PNG → `store/assets/icon-512.png`
@@ -99,7 +99,7 @@ keytool -list -v -keystore keystore/tapcard-release.jks -alias tapcard | grep -E
 3. **App bundles:** upload `app/build/outputs/bundle/release/app-release.aab`.
    Accept **Play App Signing** when prompted.
 4. **Release name:** `1.0 (1)`. **Release notes:** e.g.
-   `First closed-testing build of Tapcard — scan business cards and share digital cards via QR.`
+   `First closed-testing build of LahLah Card — scan business cards and share digital cards via QR.`
 5. **Testers:** open the **Testers** tab for the track → add an email list (a Google Group or a
    list that includes **all your testers**), so every tester can access the build. Save.
 6. Click **Next → Save → Review release → Start rollout to Closed testing**, then **Send for review**.

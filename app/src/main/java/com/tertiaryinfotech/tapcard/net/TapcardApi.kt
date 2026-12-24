@@ -54,7 +54,7 @@ data class PublishResult(
 )
 
 /**
- * Client for the shared Tapcard web backend (same Coolify/Postgres the web app
+ * Client for the shared LahLah Card web backend (same Coolify/Postgres the web app
  * uses). Covers mobile auth (login/register → bearer token) and token-based
  * two-way card sync, plus the unauthenticated onboard publish.
  */
@@ -198,7 +198,7 @@ object TapcardApi {
     // ─── Google sign-in ─────────────────────────────────────────────────────
 
     /**
-     * Exchanges a Google ID token (from the system account picker) for a Tapcard
+     * Exchanges a Google ID token (from the system account picker) for a LahLah Card
      * bearer token. The backend verifies the token with Google, then finds or
      * creates the account and returns the same shape as login/OTP verify.
      */

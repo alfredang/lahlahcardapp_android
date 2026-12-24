@@ -225,7 +225,7 @@ class CardViewModel(app: Application) : AndroidViewModel(app) {
     var isLocked by mutableStateOf(false)
         private set
 
-    /** How long a sign-in lasts on this device before Tapcard asks again. */
+    /** How long a sign-in lasts on this device before LahLah Card asks again. */
     var sessionDuration by mutableStateOf(SessionDuration.load(auth.sessionDays, auth.biometricEnabled))
         private set
 
@@ -285,7 +285,7 @@ class CardViewModel(app: Application) : AndroidViewModel(app) {
         val notice = if (sessionDuration == SessionDuration.ALWAYS) {
             "Please sign in again."
         } else {
-            "Please sign in again. Tapcard keeps you signed in for ${sessionDuration.label}; you can change this in Settings."
+            "Please sign in again. LahLah Card keeps you signed in for ${sessionDuration.label}; you can change this in Settings."
         }
         endSession(notice)
     }
@@ -1533,7 +1533,7 @@ class CardViewModel(app: Application) : AndroidViewModel(app) {
         if (t == null) {
             activeAlert = AppAlert(
                 "Sign in for AI",
-                "Writing with AI needs a Tapcard account. Sign in, then try again.",
+                "Writing with AI needs a LahLah Card account. Sign in, then try again.",
             )
             return
         }
@@ -1586,7 +1586,7 @@ class CardViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * If a scanned QR was really a Tapcard web-card link (…/c/slug), pull the full
+     * If a scanned QR was really a LahLah Card web-card link (…/c/slug), pull the full
      * card from the backend so the review shows the person's real details — not
      * just the bare URL. Falls back to the original card if the lookup fails.
      */
@@ -1622,7 +1622,7 @@ class CardViewModel(app: Application) : AndroidViewModel(app) {
                     ?: CardParser.parse(
                         withContext(Dispatchers.Default) { CardScanner.recognize(getApplication(), uri) },
                     )
-                // If it was a Tapcard link, pull the full card behind that slug.
+                // If it was a LahLah Card link, pull the full card behind that slug.
                 enrichIfTapcardLink(base)
             }
             if (!forContact) {
@@ -1659,7 +1659,7 @@ class CardViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * A screenshot (an email signature, a web page) shared to Tapcard or
+     * A screenshot (an email signature, a web page) shared to LahLah Card or
      * picked in Contacts, or a camera photo of a signature on a screen or
      * paper (same path, no card crop): read it on-device, keep only the signature, match it
      * against who's saved, and open the contact form with a business-card

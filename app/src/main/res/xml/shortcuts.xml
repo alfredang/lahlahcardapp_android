@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Long-press the Tapcard icon: speak an opportunity or an appointment.
+<!-- Long-press the LahLah Card icon: speak an opportunity or an appointment.
      The debug build has its own copy (src/debug) for its ".debug" package. -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut

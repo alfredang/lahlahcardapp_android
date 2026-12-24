@@ -44,7 +44,7 @@ fun LockScreen(vm: CardViewModel) {
         error = null
         Biometrics.prompt(
             context,
-            title = "Unlock Tapcard",
+            title = "Unlock LahLah Card",
             subtitle = "Confirm it's you to open your account",
             onSuccess = vm::unlock,
             onError = { error = it },
@@ -79,7 +79,7 @@ fun LockScreen(vm: CardViewModel) {
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                "Unlock your Tapcard account with your fingerprint or face.",
+                "Unlock your LahLah Card account with your fingerprint or face.",
                 fontSize = 15.sp,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

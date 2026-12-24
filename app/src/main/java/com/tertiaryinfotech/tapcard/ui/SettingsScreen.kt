@@ -412,7 +412,7 @@ fun SettingsScreen(vm: CardViewModel) {
                 item {
                     Text(
                         phoneContactsResult ?: if (phoneContactsDenied)
-                            "Tapcard isn't allowed to use your contacts. Allow it in Settings → Apps → Tapcard → Permissions → Contacts."
+                            "LahLah Card isn't allowed to use your contacts. Allow it in Settings → Apps → LahLah Card → Permissions → Contacts."
                         else "Someone already in your contacts only gets the missing details.",
                         fontSize = 12.sp,
                         lineHeight = 16.sp,
@@ -442,7 +442,7 @@ fun SettingsScreen(vm: CardViewModel) {
             item {
                 SettingsGroup {
                     SettingRow(
-                        title = "Share Tapcard",
+                        title = "Share LahLah Card",
                         subtitle = "Send your card link to anyone",
                         icon = Icons.Filled.Share,
                         tint = ColorShare,
@@ -453,9 +453,9 @@ fun SettingsScreen(vm: CardViewModel) {
                             Intent.createChooser(
                                 Intent(Intent.ACTION_SEND).apply {
                                     type = "text/plain"
-                                    putExtra(Intent.EXTRA_TEXT, "Here's my digital card on Tapcard: $link")
+                                    putExtra(Intent.EXTRA_TEXT, "Here's my digital card on LahLah Card: $link")
                                 },
-                                "Share Tapcard",
+                                "Share LahLah Card",
                             ),
                         )
                     }
@@ -507,7 +507,7 @@ fun SettingsScreen(vm: CardViewModel) {
 
             item {
                 Text(
-                    "About Tapcard, its version and feedback are on the About tab.",
+                    "About LahLah Card, its version and feedback are on the About tab.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 12.sp,
                     textAlign = TextAlign.Center,
@@ -889,7 +889,7 @@ private fun securityFooter(duration: SessionDuration, biometric: Boolean): Strin
     val how = if (biometric) "unlock with your fingerprint or face"
     else "sign in again with an email code, Google or your password"
     if (duration == SessionDuration.ALWAYS) {
-        return "Each time you open Tapcard, or come back after a minute away, you $how."
+        return "Each time you open LahLah Card, or come back after a minute away, you $how."
     }
-    return "Tapcard stays signed in for ${duration.label}. After that you $how."
+    return "LahLah Card stays signed in for ${duration.label}. After that you $how."
 }
