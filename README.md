@@ -27,9 +27,9 @@
 
 <div align="center">
 
-| My card | Share by QR | Contacts | Designs |
-|:---:|:---:|:---:|:---:|
-| <img src="store/assets/screenshots/02-my-card.png" width="180"/> | <img src="store/assets/screenshots/03-share-qr.png" width="180"/> | <img src="store/assets/screenshots/04-contacts.png" width="180"/> | <img src="store/assets/screenshots/05-designs.png" width="180"/> |
+| Welcome | My card | Share by QR | Contacts | Designs |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="store/assets/screenshots/01-welcome.png" width="180"/> | <img src="store/assets/screenshots/02-my-card.png" width="180"/> | <img src="store/assets/screenshots/03-share-qr.png" width="180"/> | <img src="store/assets/screenshots/04-contacts.png" width="180"/> | <img src="store/assets/screenshots/05-designs.png" width="180"/> |
 
 </div>
 
@@ -67,7 +67,7 @@ business-card platform, built with Jetpack Compose and Material 3.
 - ⚡ **Quick actions** — call, WhatsApp, email, or open the website right from the card
 - 🗂️ **My Cards** — every card you create, stored privately on your device
 - ⌨️ **Add by hand** — no card? Type the details in and still get a QR
-- 🌗 **Light, dark or system theme** — Settings → Appearance; follows the phone by default
+- 🌗 **Light, dark or system theme** — Settings → Appearance; follows the phone by default. The welcome and sign-in screens are light unless you pick Dark
 - 🔐 **Biometric lock** — optionally unlock LahLah Card with your fingerprint or face
 - 🔑 **Stay signed in** — every launch, 3, 7 (default) or 30 days; the session renews on open, and if it expires nothing you were saving is lost
 - ☁️ **Synced with the web** — sign in and your cards, contacts and Settings (country code, default QR, design) stay in sync with [tapcard.tertiaryinfotech.com](https://tapcard.tertiaryinfotech.com)

@@ -7,6 +7,13 @@ enum class Appearance(val label: String) {
     SYSTEM("System"),
     LIGHT("Light"),
     DARK("Dark"),
+    ;
+
+    /**
+     * What to show now. The welcome and sign-in screens are light unless the user
+     * picked Dark; System follows the phone only once signed in.
+     */
+    fun shown(signedOut: Boolean): Appearance = if (this == SYSTEM && signedOut) LIGHT else this
 }
 
 /**

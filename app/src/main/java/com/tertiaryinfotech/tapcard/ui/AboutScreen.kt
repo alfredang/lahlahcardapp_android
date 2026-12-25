@@ -22,6 +22,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Email
@@ -129,6 +130,10 @@ fun AboutScreen(vm: CardViewModel) {
                 AboutDivider()
                 LinkRow("Privacy Policy", Icons.Filled.Shield) {
                     open("${ApiConfig.PUBLIC_WEB_URL}/privacy", "No browser available")
+                }
+                AboutDivider()
+                LinkRow("Terms of Service", Icons.Filled.Description) {
+                    open("https://www.tertiaryinfotech.com/terms", "No browser available")
                 }
             }
 

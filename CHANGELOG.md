@@ -3,6 +3,17 @@
 All notable changes to LahLah Card (Android, called Tapcard before 1.9.0) are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com).
 
+## [1.9.1] — 2026-12-26 · versionCode 13
+
+### What's new
+- A new welcome screen: a banner that shows a personal business card and what the app does.
+- The welcome and sign-in screens are now light by default. Choose Dark in Settings > Appearance to keep them dark.
+- About now links to the Terms of Service.
+
+### Changed
+- `HeroBanner` (twin of iOS) replaces the headline and card fan on `WelcomeScreen`, with the feature rows from iOS; scrolls on small phones, 680 dp column on tablets.
+- `Appearance.shown(signedOut)`: System shows light while signed out and follows the phone once signed in.
+
 ## [1.9.0] — 2026-12-24 · versionCode 12
 
 ### What's new

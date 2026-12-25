@@ -35,7 +35,7 @@ class MainActivity : FragmentActivity() {
         if (savedInstanceState == null) handleDeepLink(intent)
         setContent {
             val vm: CardViewModel = viewModel()
-            val dark = when (vm.appearance) {
+            val dark = when (vm.appearance.shown(signedOut = vm.showAuth)) {
                 Appearance.SYSTEM -> isSystemInDarkTheme()
                 Appearance.LIGHT -> false
                 Appearance.DARK -> true
